@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /sales.html
+
+Sitemap: https://nationalburialinsurancepolicies.com/sitemap.xml

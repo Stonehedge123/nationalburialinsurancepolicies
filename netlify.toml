@@ -8,3 +8,8 @@
   for = "/final-expense/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/sales.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
