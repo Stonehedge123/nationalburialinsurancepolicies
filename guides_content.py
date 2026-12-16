@@ -285,7 +285,7 @@ ARTICLES = [
 "title": "Burial Insurance With COPD: Can You Qualify? (2026)",
 "description": "Yes, people with COPD can get burial insurance. Learn how oxygen use, smoking and inhalers affect approval, and how to get coverage without a long waiting period.",
 "h1": "Burial Insurance With COPD: How to Qualify",
-"related": ["no-waiting-period-burial-insurance", "guaranteed-issue-burial-insurance", "burial-insurance-after-cancer"],
+"related": ["no-waiting-period-burial-insurance", "burial-insurance-after-heart-attack", "burial-insurance-with-diabetes"],
 "summary": """<p>Yes. People with COPD, emphysema or chronic bronchitis can get burial insurance. <strong>The biggest factor is oxygen.</strong> If you don't use supplemental oxygen and haven't been hospitalized for breathing problems recently, many insurers offer full or near-full coverage with health questions only. If you're on oxygen, guaranteed acceptance coverage is usually still available.</p>""",
 "body": """
 <h2>How insurers look at COPD</h2>

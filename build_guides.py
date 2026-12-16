@@ -1,7 +1,17 @@
 # Builds the SEO guide pages (/guides/...), the /about/ page, and sitemap.xml.
 # Run:  python build_guides.py   (from the repo folder). Edit content in guides_content.py.
 import html, json, os, datetime
-from guides_content import ARTICLES
+from guides_content import ARTICLES as _BASE
+from guides_conditions import CONDITIONS
+from guides_states import STATES
+
+HEALTH = {"burial-insurance-with-copd", "burial-insurance-after-cancer"}
+for _a in _BASE:
+    _a.setdefault("category", "health" if _a["slug"] in HEALTH else "basics")
+for _a in CONDITIONS:
+    _a.setdefault("category", "health")
+ARTICLES = _BASE + CONDITIONS + STATES
+CATEGORIES = [("basics", "Costs, coverage &amp; benefits"), ("health", "Coverage with health conditions"), ("state", "Burial insurance by state")]
 
 SITE = "https://nationalburialinsurancepolicies.com"
 BRAND = "National Burial Insurance Policies"
@@ -152,14 +162,18 @@ def article_page(a, all_articles):
 
 def hub_page(all_articles):
     path = "/guides/"
-    cards = "".join(
-        f'<li><a href="/guides/{a["slug"]}/"><strong>{a["h1"]}</strong><span>{a["description"]}</span></a></li>'
-        for a in all_articles
-    )
+    cards = ""
+    for key, label in CATEGORIES:
+        items = "".join(
+            f'<li><a href="/guides/{a["slug"]}/"><strong>{a["h1"]}</strong><span>{a["description"]}</span></a></li>'
+            for a in all_articles if a["category"] == key
+        )
+        cards += f'<h2>{label}</h2><ul class="cards">{items}</ul>'
+
     body = f"""<nav class="crumbs"><a href="/">Home</a> &rsaquo; <span>Guides</span></nav>
 <h1>Burial &amp; Final Expense Insurance Guides</h1>
 <p class="lead">Plain-English answers about burial insurance, funeral costs and the benefits families can count on. Written for people 50 and older and the adult children who help them plan.</p>
-<ul class="cards">{cards}</ul>
+{cards}
 {cta()}"""
     schema = [ORG, {
         "@context": "https://schema.org", "@type": "CollectionPage",
